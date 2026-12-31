@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an improvement to godoclint.
+about: Suggest an improvement to docrot.
 title: "[FEAT]"
 labels: enhancement
 assignees: ''

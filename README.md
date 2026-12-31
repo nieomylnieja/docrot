@@ -1,12 +1,12 @@
-# godoclint
+# docrot
 
-godoclint checks Go doc comments for incorrect opening names, broken symbol
+docrot checks Go doc comments for incorrect opening names, broken symbol
 and web links, unbracketed references, and unused link definitions.
 
 ## Install
 
 ```sh
-go install ./cmd/godoclint
+go install ./cmd/docrot
 ```
 
 ## Usage
@@ -14,7 +14,7 @@ go install ./cmd/godoclint
 From the Go module you want to check, run:
 
 ```sh
-godoclint ./...
+docrot ./...
 ```
 
 ## Rules
@@ -68,7 +68,7 @@ field and interface method docs. Opening declaration names, bare lowercase
 words, and unknown names are ignored. Ordinary words that match symbols can
 trigger warnings.
 
-Disable these warnings with `godoclint -no-check-references ./...`.
+Disable these warnings with `docrot -no-check-references ./...`.
 Bracketed links are still checked.
 
 ### Check reference link definitions
@@ -89,7 +89,7 @@ References in code blocks do not count as uses. This check stays active with
 ### Check web links
 
 HTTP and HTTPS URLs are checked by default. If this URL returns HTTP 404 or 410,
-godoclint reports it:
+docrot reports it:
 
 ```go
 // Help links to https://example.com/removed.
@@ -100,4 +100,4 @@ The check follows redirects and covers bare URLs and used link definitions.
 Other HTTP responses and network failures are inconclusive.
 
 Run URL checks on source you trust. Skip HTTP requests with
-`godoclint -no-check-urls ./...`.
+`docrot -no-check-urls ./...`.

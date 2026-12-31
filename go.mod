@@ -1,4 +1,4 @@
-module github.com/nieomylnieja/godoclint
+module github.com/nieomylnieja/docrot
 
 go 1.27.4
 

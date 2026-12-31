@@ -118,7 +118,7 @@ formatters:
   settings:
     goimports:
       local-prefixes:
-        - github.com/nieomylnieja/godoclint
+        - github.com/nieomylnieja/docrot
     gofumpt:
       extra:
         clothe-returns: true

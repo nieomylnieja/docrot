@@ -16,7 +16,7 @@ import (
 
 	"golang.org/x/tools/go/analysis/analysistest"
 
-	"github.com/nieomylnieja/godoclint/internal/linter"
+	"github.com/nieomylnieja/docrot/internal/linter"
 )
 
 //go:embed testdata/urls/*/*.go
