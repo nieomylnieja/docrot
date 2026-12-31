@@ -4,7 +4,7 @@ package main
 import (
 	"golang.org/x/tools/go/analysis/singlechecker"
 
-	"github.com/nieomylnieja/docrot/internal/linter"
+	"github.com/nieomylnieja/docrot/linter"
 )
 
 func main() {

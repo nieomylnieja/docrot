@@ -47,11 +47,13 @@
       "matchManagers": ["npm"],
       "addLabels": ["javascript"],
     },
+    // The go directive is the minimum version that golangci-lint must adopt to
+    // import docrot. Raise it by hand. The toolchain directive still updates.
     {
       "matchManagers": ["gomod"],
       "matchDepNames": ["go"],
       "matchDepTypes": ["golang"],
-      "rangeStrategy": "bump",
+      "enabled": false,
     },
   ],
   "ignorePaths": [
