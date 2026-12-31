@@ -15,9 +15,9 @@ import (
 // New returns an analyzer for Go documentation links and declaration comments.
 func New() *analysis.Analyzer {
 	analyzer := &analysis.Analyzer{
-		Name: "godoclint",
+		Name: "docrot",
 		Doc:  "Checks Go doc links, unused link definitions, unbracketed references, comment prefixes, and web URLs.",
-		URL:  "https://github.com/nieomylnieja/godoclint",
+		URL:  "https://github.com/nieomylnieja/docrot",
 	}
 	noCheckURLs := analyzer.Flags.Bool("no-check-urls", false, "skip HTTP and HTTPS link checks in Go doc comments")
 	noCheckReferences := analyzer.Flags.Bool(

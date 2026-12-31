@@ -1,15 +1,15 @@
 # yaml-language-server: $schema=https://goreleaser.com/static/schema.json
-project_name: godoclint
+project_name: docrot
 version: 2
 
 release:
   make_latest: false
   github:
     owner: nieomylnieja
-    name: godoclint
+    name: docrot
 
 builds:
-  - main: ./cmd/godoclint
+  - main: ./cmd/docrot
     binary: "{{ .ProjectName }}"
     goos:
       - darwin

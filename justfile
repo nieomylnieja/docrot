@@ -2,7 +2,7 @@ set shell := ["bash", "-c"]
 
 bin_dir := "./bin"
 scripts_dir := "./scripts"
-app_name := "godoclint"
+app_name := "docrot"
 ldflags := "-s -w"
 print_step := 'printf -- "------\n%s...\n"'
 
@@ -25,13 +25,13 @@ update-devbox:
     @{{ print_step }} "Update packages managed by devbox"
     devbox update
 
-# Build godoclint binary
+# Build docrot binary
 build:
     @{{ print_step }} "Building binary"
     mkdir -p {{ bin_dir }}
     go build -ldflags="{{ ldflags }}" -o {{ bin_dir }}/{{ app_name }} ./cmd/{{ app_name }}
 
-# Install godoclint binary
+# Install docrot binary
 install:
     @{{ print_step }} "Installing binary"
     go install -ldflags="{{ ldflags }}" ./cmd/{{ app_name }}
