@@ -13,6 +13,9 @@ import (
 )
 
 // New returns an analyzer for Go documentation links and declaration comments.
+//
+// Configure it through its no-check-urls and no-check-references flags. Each
+// analyzer caches package and URL lookups, so use one for a whole run.
 func New() *analysis.Analyzer {
 	analyzer := &analysis.Analyzer{
 		Name: "docrot",
