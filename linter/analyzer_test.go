@@ -14,6 +14,7 @@ import (
 	"sync/atomic"
 	"testing"
 
+	"golang.org/x/mod/modfile"
 	"golang.org/x/tools/go/analysis/analysistest"
 
 	"github.com/nieomylnieja/docrot/linter"
@@ -83,8 +84,8 @@ func TestAnalyzerUnimportedWorkspace(t *testing.T) {
 		t.Fatal(err)
 	}
 	sumPath := filepath.Join(dir, "go.work.sum")
-	before, err := os.ReadFile(sumPath) // #nosec G304 -- The file is inside the test's temporary directory.
-	if err != nil {
+	before := workspaceSum(t, dir)
+	if err := os.WriteFile(sumPath, before, 0o600); err != nil {
 		t.Fatal(err)
 	}
 	analyzer := linter.New()
@@ -189,4 +190,45 @@ func TestAnalyzerURLChecks(t *testing.T) {
 	if !maps.Equal(requests, want) {
 		t.Errorf("HTTP request counts = %v, want %v", requests, want)
 	}
+}
+
+// workspaceSum returns the go.work.sum content for the workspace fixture in dir.
+// The content is the go.mod checksum of each module that the fixture requires,
+// copied from the root module's go.sum. A checked-in file goes stale when
+// Renovate raises the fixture's requirements, and the go list call in
+// analysistest then adds the missing checksum to the file.
+//
+// The module content checksums stay absent. The fixture needs a package that
+// fails to load, and only the analyzer's own package load can add them.
+func workspaceSum(t *testing.T, dir string) []byte {
+	t.Helper()
+	data, err := os.ReadFile(filepath.Join(dir, "go.mod")) // #nosec G304 -- The test owns this temporary file.
+	if err != nil {
+		t.Fatal(err)
+	}
+	file, err := modfile.ParseLax("go.mod", data, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sums, err := os.ReadFile("../go.sum")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	var content []byte
+	for _, require := range file.Require {
+		prefix := []byte(require.Mod.Path + " " + require.Mod.Version + "/go.mod ")
+		found := false
+		for line := range bytes.Lines(sums) {
+			if bytes.HasPrefix(line, prefix) {
+				content = append(content, line...)
+				found = true
+			}
+		}
+		if !found {
+			t.Fatalf("root go.sum has no go.mod checksum for %s: require the root module's version in the fixture",
+				require.Mod)
+		}
+	}
+	return content
 }
